@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Basket - Accueil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-orange-600 text-white p-4 shadow-md">
+    <h1 class="text-2xl font-bold text-center">🏀 Club Basket</h1>
+    <p class="text-center text-sm">Suivi des équipes & scores en direct</p>
+  </header>
+
+  <!-- Search -->
+  <div class="p-4">
+    <input 
+      type="text" 
+      id="search" 
+      placeholder="Rechercher une équipe..." 
+      class="w-full p-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500"
+      onkeyup="filterTeams()"
+    >
+  </div>
+
+  <!-- Teams Grid -->
+  <main class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="teamsContainer">
+
+    <!-- Exemple équipe -->
+    <div class="team bg-white rounded-2xl shadow-md p-4 hover:shadow-xl transition cursor-pointer" onclick="goToTeam('U15_1')">
+      <h2 class="text-lg font-bold">U15 - Équipe 1</h2>
+      <p class="text-gray-500 text-sm">Dernier score : 52 - 47</p>
+    </div>
+
+    <div class="team bg-white rounded-2xl shadow-md p-4 hover:shadow-xl transition cursor-pointer" onclick="goToTeam('U13_1')">
+      <h2 class="text-lg font-bold">U13 - Équipe 1</h2>
+      <p class="text-gray-500 text-sm">Dernier score : 40 - 38</p>
+    </div>
+
+    <div class="team bg-white rounded-2xl shadow-md p-4 hover:shadow-xl transition cursor-pointer" onclick="goToTeam('U11_1')">
+      <h2 class="text-lg font-bold">U11 - Équipe 1</h2>
+      <p class="text-gray-500 text-sm">Dernier score : 30 - 25</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 text-sm p-4">
+    © 2026 Club Basket
+  </footer>
+
+  <script>
+    function goToTeam(teamId) {
+      window.location.href = `team.html?id=${teamId}`;
+    }
+
+    function filterTeams() {
+      const input = document.getElementById('search').value.toLowerCase();
+      const teams = document.getElementsByClassName('team');
+
+      for (let i = 0; i < teams.length; i++) {
+        const text = teams[i].innerText.toLowerCase();
+        teams[i].style.display = text.includes(input) ? '' : 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>
